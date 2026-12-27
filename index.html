@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Hoomy untuk pemilik rumah</title>
+<meta name="description" content="Hitung kebutuhan bata, semen, pasir, keramik, dan cat, lalu susun RAB rumah Anda sendiri. Isi ukuran dalam meter, hasilnya langsung keluar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Hapus baris noindex di bawah saat halaman siap diiklankan -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="ikon.png">
+<link rel="canonical" href="https://hoomyrab.id/">
+<meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:url" content="https://hoomyrab.id/">
+<meta property="og:title" content="Tahu jumlah bahannya sebelum uang Anda keluar">
+<meta property="og:description" content="Isi ukuran rumah dalam meter. Hoomy menghitung bata, semen, sampai cat, lalu menyusunnya menjadi RAB.">
+<meta property="og:image" content="https://hoomyrab.id/konstruksi.jpg"><meta property="og:image:width" content="1400"><meta property="og:image:height" content="1050">
+<style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(lib/figtree-400.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(lib/figtree-500.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(lib/figtree-600.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(lib/figtree-700.woff2) format('woff2')}
+:root{color-scheme:light;--y:#f0d3aa;--c:#fee9cc;--b:#a9987e;--k:#1b1b18;--m:#66655e;--l:#e6e5df}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--k);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(38px,6.2vw,68px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;font-weight:600}
+.w{max-width:1120px;margin-inline:auto;padding-inline:20px}section{padding-top:clamp(84px,11vw,152px)}
+.m{color:var(--m)}.s{font-size:15px}.tgh{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;border-radius:99px;background:var(--k);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#3a3933}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.atas{display:flex;justify-content:space-between;align-items:center;padding-block:20px}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.02em}.logo svg{width:34px;height:34px}.atas a{color:inherit;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}.atas a:hover{text-decoration:underline}
+.buka{padding-top:clamp(36px,5vw,68px)}.buka p.lead{font-size:clamp(18px,2vw,21px);color:var(--m);max-width:34em;margin:20px auto 28px}.buka .s{margin-top:12px}
+/* rumah */
+.alat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#f9e9cf;border-radius:32px;overflow:hidden;margin-top:clamp(36px,5vw,60px)}
+.foto{position:relative;min-height:300px}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel{position:relative;background:#fff;border-radius:22px;margin:22px;padding:24px;display:grid;gap:20px;align-content:center}
+.isi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}label{font-size:14px;line-height:1.25;color:var(--m)}
+input{display:block;width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:1px solid var(--l);border-radius:12px;background:#fff;color:var(--k);font:600 18px Figtree,system-ui,sans-serif}input:hover{border-color:var(--b)}input[aria-invalid=true]{border-color:#c2301f}
+.hasil>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--l)}.hasil dt{color:var(--m)}.hasil dd{font-weight:600}.hasil b{font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#ket{font-size:14px;color:var(--m);line-height:1.45}
+/* isi */
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(36px,4vw,56px)}.tiga p{color:var(--m);margin-top:8px}
+.dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.cara{display:grid;gap:26px;margin-top:32px}.cara p{color:var(--m);margin-top:2px}
+.rab{background:var(--c);border-radius:32px;padding:clamp(18px,3.4vw,40px)}.kertas{background:#fff;border-radius:12px;padding:clamp(18px,2.4vw,28px)}
+.brs{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--l)}.brs span:last-child,.jml b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.jml{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;padding-top:14px}.jml b{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.ikon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 12px;margin-top:44px}.ikon svg{width:56px;height:56px;fill:none;stroke:var(--k);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 10px}.ikon .y{fill:var(--y)}.ikon li{font-weight:500}
+.hrg{background:var(--c);border-radius:32px;padding:clamp(40px,6vw,76px) 22px}.rp{font-size:clamp(54px,8.5vw,92px);font-weight:700;letter-spacing:-.045em;line-height:1.05;margin-top:22px;font-variant-numeric:tabular-nums}.hrg .btn{margin:26px 0 12px}.hrg p.u{max-width:36em;margin:10px auto 0}
+.tanya{max-width:760px}.tanya h2{margin-bottom:22px}details{border-top:1px solid var(--l)}details:last-child{border-bottom:1px solid var(--l)}summary{cursor:pointer;font-weight:600;font-size:18px;padding:19px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:24px;line-height:1;font-weight:400;color:var(--b)}details[open] summary::after{content:'–'}details p{padding-bottom:22px;color:var(--m)}
+footer{margin-top:clamp(84px,10vw,130px);border-top:1px solid var(--l);padding-block:26px 36px;font-size:15px;color:var(--m)}footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}footer p{max-width:62ch}footer a{color:inherit}
+@media(max-width:860px){.alat,.dua,.tiga{grid-template-columns:minmax(0,1fr)}.panel{margin:0 14px 14px}.foto{min-height:0;aspect-ratio:4/3}.panel{margin-top:14px}.ikon{grid-template-columns:repeat(3,minmax(0,1fr))}.alat,.rab,.hrg{border-radius:26px}}
+@media(max-width:480px){.panel{padding:18px;margin:0 10px 10px}.isi label{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="w atas"><div class="logo"><svg viewBox="200 200 880 880" aria-hidden="true"><rect x="200" y="200" width="880" height="880" rx="200" fill="#a9987e"/><path fill="#fff" d="M330 534 534 330V640H640L330 950z"/><path fill="#fee9cc" d="M640 640 950 330V754L754 950V640z"/></svg>Hoomy</div><a href="#harga">Harga</a></header>
+
+<main class="w">
+<section class="buka tgh">
+  <h1>Tahu jumlah bahannya sebelum uang Anda keluar</h1>
+  <p class="lead">Isi ukuran rumah dalam meter. Hoomy menghitung bata, semen, sampai cat, lalu menyusunnya menjadi RAB.</p>
+  <a class="btn" href="#harga">Beli Hoomy, Rp 99.000</a>
+  <p class="s m">Sekali bayar, bukan langganan. Tautannya dikirim ke email Anda.</p>
+</section>
+
+<div class="alat">
+  <div class="foto"><img src="konstruksi.jpg" width="1400" height="1050" alt="Rumah satu lantai yang sedang dibangun, dengan dinding bata merah, kolom beton, tumpukan bata, pasir, dan semen"></div>
+  <div class="panel">
+    <h3>Coba: satu dinding bata</h3>
+    <div class="isi">
+      <label for="p">Panjang (m)<input id="p" inputmode="decimal" autocomplete="off" value="6"></label>
+      <label for="t">Tinggi (m)<input id="t" inputmode="decimal" autocomplete="off" value="3"></label>
+      <label for="b">Pintu (m²)<input id="b" inputmode="decimal" autocomplete="off" value="2"></label>
+    </div>
+    <dl class="hasil" aria-live="polite">
+      <div><dt>Bata merah</dt><dd><b id="h-b">1.151</b> buah</dd></div>
+      <div><dt>Semen</dt><dd><b id="h-s">4</b> zak</dd></div>
+      <div><dt>Pasir pasang</dt><dd><b id="h-p">0,69</b> m³</dd></div>
+    </dl>
+    <p id="ket"></p>
+  </div>
+</div>
+
+<section>
+  <h2 class="tgh">Membangun rumah sering dimulai dari tebakan</h2>
+  <div class="tiga">
+    <div><h3>“Semennya beli berapa zak, ya?”</h3><p>Kurang, pekerjaan berhenti. Berlebih, semennya mengeras di gudang.</p></div>
+    <div><h3>“Kok penawarannya cuma satu angka?”</h3><p>Tanpa rincian, Anda tidak tahu apa saja yang sudah termasuk.</p></div>
+    <div><h3>“Dananya cukup sampai selesai?”</h3><p>Biaya lantai dan cat baru terasa saat ditagih, padahal bisa diperkirakan sejak awal.</p></div>
+  </div>
+</section>
+
+<section class="dua">
+  <div>
+    <h2>Dari ukuran ruangan menjadi RAB</h2>
+    <ol class="cara">
+      <li><h3>Isi ukurannya</h3><p>Panjang, lebar, dan tinggi tiap ruangan.</p></li>
+      <li><h3>Isi harga dari toko langganan</h3><p>Cukup sekali, lalu dipakai di hitungan berikutnya.</p></li>
+      <li><h3>Bawa saat bicara dengan tukang</h3><p>Unduh PDF atau Excel, atau salin ke WhatsApp.</p></li>
+    </ol>
+  </div>
+  <figure class="rab" aria-label="Contoh potongan RAB"><div class="kertas">
+    <h3>RAB ruang tamu</h3>
+    <div style="margin-top:8px">
+      <div class="brs"><span>Dinding bata</span><span>Rp 5.181.700</span></div>
+      <div class="brs"><span>Plester dan acian</span><span>Rp 7.540.300</span></div>
+      <div class="brs"><span>Lantai keramik</span><span>Rp 2.911.300</span></div>
+      <div class="brs"><span>Cat dinding</span><span>Rp 1.371.800</span></div>
+    </div>
+    <div class="jml"><span>Bahan dan upah</span><b>Rp 17.005.100</b></div>
+    <p class="s m" style="margin-top:10px">Memakai harga contoh, bukan harga pasar.</p>
+  </div></figure>
+</section>
+
+<section class="tgh">
+  <h2>39 kalkulator, dari pondasi sampai cat</h2>
+  <ul class="ikon" id="tahap"></ul>
+</section>
+
+<section id="harga"><div class="hrg tgh">
+  <h2>Sekali bayar, semua fitur terbuka</h2>
+  <p class="rp">Rp 99.000</p>
+  <p><b>Bukan langganan</b></p>
+  <p class="u">Semua 39 kalkulator, RAB per ruangan, daftar belanja bahan, serta unduh PDF dan Excel.</p>
+  <a class="btn" href="#harga">Beli Hoomy</a>
+  <p class="s">Setelah membayar, tautan Hoomy dikirim ke email Anda. Tanpa akun dan kata sandi. Pembelian tidak dapat dikembalikan.</p>
+</div></section>
+
+<section class="tanya" style="margin-inline:auto">
+  <h2 class="tgh">Yang sering ditanyakan</h2>
+  <details><summary>Saya awam soal bangunan. Bisa memakainya?</summary><p>Bisa. Yang perlu Anda siapkan hanya ukuran ruangan. Isian lain sudah punya nilai awal, dan ada penjelasannya bila ingin diubah.</p></details>
+  <details><summary>Dari mana angkanya?</summary><p>Kebutuhan bahan dan upah pekerjaan pokok mengacu pada AHSP Cipta Karya, SE Dirjen Bina Konstruksi No. 47/SE/Dk/2026. Tiap kalkulator menampilkan rumus dan sumbernya, dan nilai yang berupa asumsi disebut sebagai asumsi.</p></details>
+  <details><summary>Apakah harga bahannya sudah tersedia?</summary><p>Tidak. Harga di tiap daerah berbeda, jadi Anda mengisinya dari toko setempat. Jumlah bahannya dihitung oleh Hoomy.</p></details>
+  <details><summary>Apakah ini menggantikan tukang atau ahli struktur?</summary><p>Tidak. Hasilnya perkiraan awal untuk bahan bicara, bukan hitungan struktur. Ukuran pondasi, kolom, balok, dan besinya harus ditentukan oleh ahli struktur.</p></details>
+  <details><summary>Bagaimana cara membukanya setelah membeli?</summary><p>Tautannya dikirim ke email yang Anda isi saat membayar. Buka dari HP, tablet, atau laptop. Tidak perlu membuat akun.</p></details>
+  <details><summary>Data rumah saya disimpan di mana?</summary><p>Di browser perangkat Anda. Hoomy tidak mengirimnya ke pengelola. Karena itu, unduh cadangannya secara berkala dari menu Profil.</p></details>
+</section>
+</main>
+
+<footer><div class="w"><p>Hasil Hoomy adalah perkiraan awal, bukan pengganti gambar kerja atau hitungan struktur.</p><a data-syarat href="#">Syarat dan privasi</a></div></footer>
+
+<script>
+{
+/* Ganti satu baris ini bila alamat aplikasi berubah */
+document.querySelector('[data-syarat]').href = 'syarat.html';
+
+const $ = id => document.getElementById(id), F = (x, d = 2) => x.toLocaleString('id-ID', { maximumFractionDigits: d });
+const angka = s => { s = s.trim().replace(',', '.'); return /^\d*\.?\d+$|^\d+\.$/.test(s) ? parseFloat(s) : NaN; };
+const naik = x => Math.ceil(x - 1e-9);
+/* koefisien sama dengan kalkulator "bata" 1:4 di takar/kalkulator.js: bata 71,91; semen 11,5 kg; pasir 0,043 m³ per m² */
+function hitung() {
+  const [p, t, b] = ['p', 't', 'b'].map(i => angka($(i).value || (i === 'b' ? '0' : '')));
+  const salah = [!(p >= .1 && p <= 500), !(t >= .1 && t <= 50), !(b >= 0) || b >= p * t];
+  ['p', 't', 'b'].forEach((i, n) => $(i).setAttribute('aria-invalid', salah[n]));
+  if (salah.some(Boolean)) { ['h-b', 'h-s', 'h-p'].forEach(i => $(i).textContent = '–'); $('ket').textContent = salah[0] || salah[1] ? 'Isi panjang dan tinggi dengan angka, misalnya 6 atau 3,5.' : 'Luas pintu harus lebih kecil dari luas dinding.'; return; }
+  const A = p * t - b; $('h-b').textContent = F(naik(A * 71.91), 0); $('h-s').textContent = F(naik(A * 11.5 / 50), 0); $('h-p').textContent = F(A * .043);
+  $('ket').textContent = `${F(A)} m² dinding setengah bata, campuran 1:4, zak 50 kg. Belum termasuk plester dan cadangan.`;
+}
+['p', 't', 'b'].forEach(i => $(i).addEventListener('input', hitung)); hitung();
+
+const TAHAP = [
+  ['Pondasi', '<path class="y" d="M12 7h8l5 16H7z"/><path d="M10 13.5h12M8.3 18.5h15.4M16 7v6.5M13 13.5v5M19 13.5v5M16 18.5V23M4 27h24M3 7h5M24 7h5"/>'],
+  ['Dinding', '<path class="y" d="M10 12.5h12v7H10z"/><rect x="3" y="5.5" width="26" height="21" rx="1"/><path d="M3 12.5h26M3 19.5h26M16 5.5v7M10 12.5v7M22 12.5v7M16 19.5v7"/>'],
+  ['Atap', '<path class="y" d="M16 5 30 16H2z"/><path d="M6 16v11h20V16M13 27v-7h6v7M11 9.5V5"/>'],
+  ['Lantai', '<path class="y" d="M13 8h6l1.3 7h-8.6zM11.7 15 4.8 15 2 25h8zM20.3 15h6.9L30 25h-8z"/><path d="M7 8h18l5 17H2zM4.9 15h22.2M13 8l-3 17M19 8l3 17"/>'],
+  ['Cat', '<rect class="y" x="4" y="5" width="20" height="8" rx="2"/><path d="M24 9h4v7H15v4M13 20h4v8h-4z"/>'],
+  ['Listrik', '<path class="y" d="M18 3 6 18h9l-1 11 12-15h-9z"/>']
+];
+$('tahap').innerHTML = TAHAP.map(([n, i]) => `<li><svg viewBox="0 0 32 32" aria-hidden="true">${i}</svg>${n}</li>`).join('');
+}
+</script>
+</body></html>
