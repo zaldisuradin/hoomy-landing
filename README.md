@@ -28,7 +28,7 @@ server {
 | `index.html` | Landing page |
 | `syarat.html` | Syarat dan privasi |
 | `404.html` | Halaman tidak ditemukan |
-| `konstruksi.jpg`, `ikon.png` | Gambar |
+| `konstruksi.jpg`, `layar-*.jpg`, `ikon.png` | Gambar |
 | `lib/` | Huruf Figtree dan lisensinya |
 
 ## Belum final
