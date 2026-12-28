@@ -32,5 +32,5 @@ server {
 | `lib/` | Huruf Figtree dan lisensinya |
 
 ## Belum final
-- Tombol **Beli** belum mengarah ke halaman pembayaran.
+- Aplikasi dan halaman pembeli dikirim terpisah, dan harus terpasang sebelum halaman ini dipromosikan.
 - Halaman masih memakai `noindex`, jadi belum muncul di mesin pencari. Dihapus saat penjualan dibuka.
